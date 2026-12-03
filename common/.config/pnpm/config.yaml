@@ -1,3 +1,0 @@
-storeDir: "${HOME}/.local/share/pnpm/store"
-globalDir: "${HOME}/.local/share/pnpm/global"
-globalBinDir: "${HOME}/.local/share/pnpm/bin"

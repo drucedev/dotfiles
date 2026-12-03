@@ -10,8 +10,8 @@ GNU Stow dotfiles for `$HOME`. System packages, fonts, and services come from
 | Ivaldi (server) | NixOS | `common linux` (optional) |
 
 - `common/` — everywhere: zsh, starship, ghostty, nvim, btop, fastfetch, zed,
-  mise, pnpm, cliamp, gh, agent-settings templates, Pi theme
-- `mac/` — macOS: gnupg, zsh extras, terminal-app launchers
+  cliamp, gh, agent-settings templates, Pi theme
+- `mac/` — macOS: zsh extras, terminal-app launchers
 - `linux/` — Linux: niri, fuzzel, swaylock, desktop defaults,
   session environment (environment.d), zsh extras
 
@@ -61,7 +61,6 @@ Then open a new shell; zinit installs itself and its plugins on first run.
 - **Linux** — install the [Bilskirnir](https://github.com/drucedev/bilskirnir)
   Quickshell bar (its README has the one-liner); Niri starts it at login. In a
   running session: `niri msg action spawn -- qs --no-duplicate -c bilskirnir`.
-- **Optional** — put a logo at `~/Pictures/logo.png` for fastfetch.
 
 Day to day, `uu` pulls everything-nix and rebuilds the Mac; on Thor,
 everything-nix provides `uu-thor`, `uu-ivaldi`, and `uu-all`.
