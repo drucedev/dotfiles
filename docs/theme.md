@@ -12,6 +12,7 @@ Touch points (a flavor switch touches exactly these):
 | zed | `common/.config/zed/settings.json` | `theme`, `icon_theme` |
 | nvim | `common/.config/nvim/lua/plugins/colorscheme.lua` | `flavour` |
 | Pi | `common/.pi/agent/themes/catppuccin-mocha.json` | whole theme |
+| Rex (macOS) | none — app setting, not stowable | Settings → Themes: import Ghostty's Catppuccin Mocha, set as dark theme |
 | btop | `common/.config/btop/btop.conf` | vendored theme file |
 | quickshell | `Style.qml` in the [Bilskirnir](https://github.com/drucedev/bilskirnir) repo | Mocha palette and bar dimensions |
 | fuzzel | `linux/.config/fuzzel/catppuccin-mocha.ini` | `include=` in `fuzzel.ini` |

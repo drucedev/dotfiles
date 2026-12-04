@@ -1,0 +1,2 @@
+-- Rex configuration, migrated from Ghostty (~/.config/ghostty/config, common.conf).
+-- Ghostty defined no keybinds; cmd+k keeps Rex's session picker.

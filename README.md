@@ -11,7 +11,7 @@ GNU Stow dotfiles for `$HOME`. System packages, fonts, and services come from
 
 - `common/` — everywhere: zsh, starship, ghostty, nvim, btop, fastfetch, zed,
   cliamp, gh, agent-settings templates, Pi theme
-- `mac/` — macOS: zsh extras, terminal-app launchers
+- `mac/` — macOS: Rex `init.lua`, zsh extras, terminal-app launchers
 - `linux/` — Linux: niri, fuzzel, swaylock, desktop defaults,
   session environment (environment.d), zsh extras
 
