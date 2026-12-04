@@ -4,8 +4,8 @@ set -eu
 source_dir="${XDG_DATA_HOME:-$HOME/.local/share}/macos-apps/cliamp"
 app_dir="$HOME/Applications/Cliamp.app"
 
-if [ ! -d /Applications/Ghostty.app ]; then
-  echo "install-macos-apps: Ghostty is not installed in /Applications" >&2
+if [ ! -d /Applications/Rex.app ]; then
+  echo "install-macos-apps: Rex is not installed in /Applications" >&2
   exit 1
 fi
 

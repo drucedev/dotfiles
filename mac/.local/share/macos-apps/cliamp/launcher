@@ -1,6 +1,22 @@
-#!/bin/sh
+#!/bin/zsh
 
-# Finder-launched apps do not inherit the shell's PATH. Let a login shell
-# resolve cliamp so this works with either Homebrew or nix-darwin.
-exec /usr/bin/open -na /Applications/Ghostty.app --args \
-  -e /bin/zsh -lic 'exec cliamp'
+# cliamp gets its own Rex session, reused while it is running. rex is only on
+# PATH inside Rex terminals, so use the CLI bundled with the app; rex resolves
+# cliamp through the login shell. Showing the session needs Rex.app's Remote
+# Control (Settings > General).
+
+rex() { "/Applications/Rex.app/Contents/Helpers/Rex Server.rex/Contents/MacOS/rex" "$@"; }
+
+/usr/bin/open -a Rex
+
+session=$(rex ls --json | jq -r '.sessions[] | select(.label == "cliamp") | .session_id' | head -n 1)
+if [[ -z $session ]]; then
+  session=$(rex new cliamp --window cliamp --interactive --json -- cliamp | jq -r '.session_id') || exit
+fi
+
+# The app may still be starting and connecting to the server.
+for _ in {1..20}; do
+  rex do session.select session_id="$session" 2>/dev/null && exit
+  sleep 0.25
+done
+rex do session.select session_id="$session"
