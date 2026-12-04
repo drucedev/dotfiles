@@ -19,3 +19,9 @@ if (( $+commands[darwin-rebuild] )); then
 else
   alias uu='bubu'
 fi
+
+# Colima's Docker socket (under XDG_CONFIG_HOME, since that is set). The
+# docker CLI finds it via its context, but jooq-docker only reads DOCKER_HOST.
+if (( $+commands[colima] )); then
+  export DOCKER_HOST="unix://$XDG_CONFIG_HOME/colima/default/docker.sock"
+fi
