@@ -57,7 +57,8 @@ Then open a new shell; zinit installs itself and its plugins on first run.
   ```
 
   Details: [docs/agent-settings.md](docs/agent-settings.md).
-- **macOS** — `install-macos-apps` creates the Cliamp launcher in `~/Applications`.
+- **macOS** — `install-macos-apps` creates the Cliamp launcher in `~/Applications`;
+  `macos-defaults` sets key repeat to match niri (log out to apply).
 - **Linux** — install the [Bilskirnir](https://github.com/drucedev/bilskirnir)
   Quickshell bar (its README has the one-liner); Niri starts it at login. In a
   running session: `niri msg action spawn -- qs --no-duplicate -c bilskirnir`.

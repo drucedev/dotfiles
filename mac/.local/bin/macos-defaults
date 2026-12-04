@@ -1,0 +1,11 @@
+#!/bin/sh
+# macOS input defaults mirroring linux/.config/niri/cfg/input.kdl.
+# Takes effect after logging out and back in.
+set -eu
+
+# Key repeat, in 15 ms units: niri repeat-delay 250 ms → 17 (~255 ms),
+# repeat-rate 35/s → 2 (30 ms, ~33/s).
+defaults write -g InitialKeyRepeat -int 17
+defaults write -g KeyRepeat -int 2
+
+echo "macos-defaults: applied; log out and back in to take effect"
