@@ -2,13 +2,13 @@
 
 Everything runs Catppuccin Mocha, dark, with mauve (`#cba6f7`) as the accent —
 no per-app themes, no light mode. fastfetch and other TUI apps without a theme
-of their own inherit the palette from ghostty's ANSI overrides.
+of their own inherit the palette from the terminal (Rex on macOS, Ghostty on Linux).
 
 Touch points (a flavor switch touches exactly these):
 
 | App | File | Carries color |
 | --- | --- | --- |
-| ghostty | `common/.config/ghostty/common.conf` | `theme =` |
+| ghostty (Linux) | `linux/.config/ghostty/config` | `theme =` |
 | zed | `common/.config/zed/settings.json` | `theme`, `icon_theme` |
 | nvim | `common/.config/nvim/lua/plugins/colorscheme.lua` | `flavour` |
 | Pi | `common/.pi/agent/themes/catppuccin-mocha.json` | whole theme |
@@ -25,6 +25,5 @@ sibling flavor file and rewrites the Quickshell palette and remaining references
 Deliberately no home-manager; catppuccin/nix's home-manager modules were considered
 and rejected for that reason.
 
-Ghostty keeps shared settings in `common/.config/ghostty/common.conf`; the
-macOS and Linux packages provide the platform wrapper. macOS starts Ghostty
-maximized, while Linux leaves window state to the compositor.
+Rex is the terminal on macOS. Ghostty is Linux-only (Rex has no Linux desktop
+app) and keeps its whole config in `linux/.config/ghostty/config`.

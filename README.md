@@ -9,10 +9,10 @@ GNU Stow dotfiles for `$HOME`. System packages, fonts, and services come from
 | Thor (home PC) | NixOS | `common linux` |
 | Ivaldi (server) | NixOS | `common linux` (optional) |
 
-- `common/` — everywhere: zsh, starship, ghostty, nvim, btop, fastfetch, zed,
+- `common/` — everywhere: zsh, starship, nvim, btop, fastfetch, zed,
   cliamp, gh, agent-settings templates, Pi theme
 - `mac/` — macOS: Rex `init.lua`, zsh extras, terminal-app launchers
-- `linux/` — Linux: niri, fuzzel, swaylock, desktop defaults,
+- `linux/` — Linux: Ghostty, niri, fuzzel, swaylock, desktop defaults,
   session environment (environment.d), zsh extras
 
 ## Prerequisites
