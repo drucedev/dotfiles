@@ -7,6 +7,7 @@
   "enableInstallTelemetry": false,
   "theme": "catppuccin-mocha",
   "quietStartup": "header",
+  "showHardwareCursor": true,
   "showCacheMissNotices": true,
   "doubleEscapeAction": "none",
   "treeFilterMode": "default",
