@@ -3,10 +3,11 @@
 zsh has no native XDG support, so a two-line `~/.zshenv` bootstrap points
 `ZDOTDIR` at `~/.config/zsh`; every other zsh file — `.zshrc`, modules and
 all — lives there. `.zshrc` sources the shared modules, then the platform
-extras (`darwin.zsh` or `linux.zsh`) and any optional `work.zsh` supplied by an
-external Stow package, so the installed packages decide the machine's behavior.
+extras (`darwin.zsh` or `linux.zsh`), so the installed packages decide the
+machine's behavior.
 
-On macOS, the `uu` alias pulls everything-nix and rebuilds nix-darwin. The
+On macOS, the `uu` alias pulls everything-nix and rebuilds nix-darwin; on
+Völund, which has no `darwin-rebuild`, it runs `brew update && brew upgrade`. The
 NixOS rebuild aliases (`uu-thor`, `uu-ivaldi`, `uu-all`) live in everything-nix.
 
 ## Upgrading a machine from the monolithic layout
