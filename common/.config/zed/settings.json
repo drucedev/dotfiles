@@ -9,6 +9,8 @@
 {
   "disable_ai": true,
   "auto_install_extensions": {
+    "catppuccin": true,
+    "catppuccin-icons": true,
     "java": true,
     "kotlin": true
   },
