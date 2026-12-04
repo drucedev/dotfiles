@@ -1,6 +1,7 @@
 #!/bin/zsh
 
-# cliamp gets its own Rex session, reused while it is running. rex is only on
+# cliamp gets its own Rex session, reused while it is running and kept first in
+# the session order so Cmd+1 reaches it. rex is only on
 # PATH inside Rex terminals, so use the CLI bundled with the app; rex resolves
 # cliamp through the login shell. Showing the session needs Rex.app's Remote
 # Control (Settings > General).
@@ -13,6 +14,7 @@ session=$(rex ls --json | jq -r '.sessions[] | select(.label == "cliamp") | .ses
 if [[ -z $session ]]; then
   session=$(rex new cliamp --window cliamp --interactive --json -- cliamp | jq -r '.session_id') || exit
 fi
+rex session move "$session" --index 1
 
 # The app may still be starting and connecting to the server.
 for _ in {1..20}; do
