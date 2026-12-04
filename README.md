@@ -8,6 +8,7 @@ GNU Stow dotfiles for `$HOME`. System packages, fonts, and services come from
 | Odin (home Mac) | macOS (nix-darwin) | `common mac` |
 | Thor (home PC) | NixOS | `common linux` |
 | Ivaldi (server) | NixOS | `common linux` (optional) |
+| Völund (work Mac) | macOS (Homebrew) | `common mac` |
 
 - `common/` — everywhere: zsh, starship, nvim, btop, fastfetch, zed,
   cliamp, gh, agent-settings templates, Pi theme
@@ -17,7 +18,8 @@ GNU Stow dotfiles for `$HOME`. System packages, fonts, and services come from
 
 ## Prerequisites
 
-- The machine is built from everything-nix (provides `git`, `zsh`, `stow`, `direnv`, and the CLI tools).
+- The machine is built from everything-nix (provides `git`, `zsh`, `stow`, `direnv`, and the CLI tools);
+  Völund uses Homebrew instead ([docs/volund.md](docs/volund.md)).
 - On Linux, the repo's flake devShell provides `stow` and `nodejs`; `git`, `zsh`, and
   `quickshell` stay global. `direnv allow` once to enter it on `cd`, or use
   `nix develop`. It is Linux-only because nixpkgs-unstable dropped x86_64-darwin, so
@@ -80,3 +82,4 @@ node --test test/agent-settings.test.cjs  # temporary homes only
 - [docs/theme.md](docs/theme.md) — Catppuccin Mocha touch points
 - [docs/zsh.md](docs/zsh.md) — zsh layout, upgrading old machines
 - [docs/agent-settings.md](docs/agent-settings.md) — what `apply-agent-settings` does
+- [docs/volund.md](docs/volund.md) — Völund (work Mac) Homebrew packages
