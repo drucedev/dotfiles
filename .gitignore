@@ -11,3 +11,6 @@ common/.pi/agent/themes/*
 
 # direnv cache for the flake devShell.
 .direnv/
+
+# cliamp atomic-save leftovers.
+common/.config/cliamp/.tmp-*
