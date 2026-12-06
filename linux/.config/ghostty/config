@@ -8,7 +8,7 @@ font-thicken-strength = 1
 adjust-cell-height = 1
 
 shell-integration = detect
-shell-integration-features = no-cursor
+shell-integration-features = no-cursor,ssh-terminfo
 
 scrollback-limit = 100000000
 
