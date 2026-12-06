@@ -15,13 +15,12 @@ Touch points (a flavor switch touches exactly these):
 | Rex (macOS) | none — app setting, not stowable | Settings → Themes: import Ghostty's Catppuccin Mocha, set as dark theme |
 | btop | `common/.config/btop/btop.conf` | vendored theme file |
 | quickshell | `Style.qml` in the [Bilskirnir](https://github.com/drucedev/bilskirnir) repo | Mocha palette and bar dimensions |
-| fuzzel | `linux/.config/fuzzel/catppuccin-mocha.ini` | `include=` in `fuzzel.ini` |
 | swaylock | `linux/.config/swaylock/config` | whole file |
 | niri | `linux/.config/niri/cfg/layout.kdl` | focus-ring colors |
 
 Vendored files are verbatim from the official catppuccin ports — don't hand-edit
-them. Future direction: a `theme` script here flips the fuzzel `include` to a
-sibling flavor file and rewrites the Quickshell palette and remaining references.
+them. Future direction: a `theme` script here rewrites the Quickshell palette and
+the remaining references.
 Deliberately no home-manager; catppuccin/nix's home-manager modules were considered
 and rejected for that reason.
 
