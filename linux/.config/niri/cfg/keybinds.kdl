@@ -6,7 +6,7 @@ binds {
     // ─── Applications ───
     Mod+Shift+K                    { show-hotkey-overlay; }
     ALT+Return                          hotkey-overlay-title="Open Terminal: Ghostty" { spawn "ghostty"; }
-    ALT+Space                           hotkey-overlay-title="Open App Launcher: Fuzzel" { spawn "fuzzel"; }
+    ALT+Space                           hotkey-overlay-title="Open App Launcher" { spawn "qs" "-c" "bilskirnir" "ipc" "call" "popup" "toggle" "launcher"; }
     ALT+B                               hotkey-overlay-title="Open Browser: Brave" { spawn "brave"; }
     Mod+ALT+L                           hotkey-overlay-title="Lock Screen: Swaylock" { spawn-sh "swaylock -f"; }
     Mod+ALT+Space                       hotkey-overlay-title="Power Menu" { spawn "qs" "-c" "bilskirnir" "ipc" "call" "popup" "toggle" "power"; }
