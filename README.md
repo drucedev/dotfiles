@@ -11,7 +11,7 @@ GNU Stow dotfiles for `$HOME`. System packages, fonts, and services come from
 | Völund (work Mac) | macOS (Homebrew) | `common mac` |
 
 - `common/` — everywhere: zsh, starship, nvim, btop, fastfetch, zed,
-  cliamp, gh, agent-settings templates, Pi theme
+  cliamp, gh
 - `mac/` — macOS: Rex `init.lua`, zsh extras, terminal-app launchers
 - `linux/` — Linux: Ghostty, niri, swaylock, desktop defaults,
   session environment (environment.d), zsh extras
@@ -20,7 +20,7 @@ GNU Stow dotfiles for `$HOME`. System packages, fonts, and services come from
 
 - The machine is built from everything-nix (provides `git`, `zsh`, `stow`, `direnv`, and the CLI tools);
   Völund uses Homebrew instead ([docs/volund.md](docs/volund.md)).
-- On Linux, the repo's flake devShell provides `stow` and `nodejs`; `git`, `zsh`, and
+- On Linux, the repo's flake devShell provides `stow`; `git`, `zsh`, and
   `quickshell` stay global. `direnv allow` once to enter it on `cd`, or use
   `nix develop`. It is Linux-only because nixpkgs-unstable dropped x86_64-darwin, so
   macOS uses the system `stow`.
@@ -49,16 +49,18 @@ Then open a new shell; zinit installs itself and its plugins on first run.
 
 ## After install
 
-- **Agents** — install instructions and skills from agent-kit, then apply
-  shared preferences (stop Claude Code, Pi, and T3 Code first):
+- **Agents** — instructions, skills, shared preferences, and the Pi theme come
+  from [Agent Kit](https://github.com/drucedev/agent-kit); install its `agentik`
+  CLI with the [one-line installer](https://github.com/drucedev/agent-kit#install-the-agentik-cli).
+  Machines stowed while this repo still carried agent settings keep dangling
+  links that restow doesn't remove, and the Pi theme link blocks `agentik`;
+  remove them first:
 
   ```sh
-  cd ~/.agent-kit && ./scripts/install.sh all --profile personal
-  apply-agent-settings all --dry-run
-  apply-agent-settings all
+  rm -f ~/.local/bin/apply-agent-settings ~/.local/share/agent-settings/*.json \
+        ~/.pi/agent/themes/catppuccin-mocha.json
+  rmdir ~/.local/share/agent-settings
   ```
-
-  Details: [docs/agent-settings.md](docs/agent-settings.md).
 - **macOS** — `install-macos-apps` creates the Cliamp launcher in `~/Applications`;
   `macos-defaults` sets key repeat to match niri (log out to apply).
 - **Linux** — install the [Bilskirnir](https://github.com/drucedev/bilskirnir)
@@ -70,16 +72,14 @@ everything-nix provides `uu-thor`, `uu-ivaldi`, and `uu-all`.
 
 ## Check
 
-On Linux, run these inside the devShell.
+On Linux, run this inside the devShell.
 
 ```sh
-./test/zsh.sh                             # sandboxed shell test
-node --test test/agent-settings.test.cjs  # temporary homes only
+./test/zsh.sh  # sandboxed shell test
 ```
 
 ## More
 
 - [docs/theme.md](docs/theme.md) — Catppuccin Mocha touch points
 - [docs/zsh.md](docs/zsh.md) — zsh layout, upgrading old machines
-- [docs/agent-settings.md](docs/agent-settings.md) — what `apply-agent-settings` does
 - [docs/volund.md](docs/volund.md) — Völund (work Mac) Homebrew packages
