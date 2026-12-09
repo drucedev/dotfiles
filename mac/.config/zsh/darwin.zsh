@@ -6,6 +6,10 @@ if (( $+commands[brew] )); then
   export HOMEBREW_CLEANUP_MAX_AGE_DAYS=30
   zinit snippet OMZP::brew
 fi
+
+# Homebrew's rustup is keg-only; put its toolchain proxies (cargo, rustc…)
+# on PATH ahead of any other Rust install
+[[ -d $HOMEBREW_PREFIX/opt/rustup/bin ]] && path=("$HOMEBREW_PREFIX/opt/rustup/bin" $path)
 zinit snippet OMZP::gradle
 
 # These snippets load after the compinit/cdreplay in completion.zsh —
